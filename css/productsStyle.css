@@ -213,3 +213,53 @@
     font-weight: 600;
 }
 .btn-page:disabled { opacity: 0.4; cursor: default; }
+
+@media (max-width: 767px) {
+    .product-stats {
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-bottom: 14px;
+    }
+    .product-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 14px;
+        gap: 10px;
+    }
+    .search-wrap {
+        max-width: 100%;
+        width: 100%;
+    }
+    .filter-tabs {
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        gap: 6px;
+    }
+    .filter-tab {
+        flex: 1 0 auto;
+        text-align: center;
+        padding: 7px 12px;
+        white-space: nowrap;
+    }
+    .product-table th,
+    .product-table td {
+        padding: 11px 12px;
+        white-space: nowrap;
+    }
+    .product-pagination {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px 14px;
+        text-align: center;
+    }
+    .pagination-controls {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .btn-page {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+}
