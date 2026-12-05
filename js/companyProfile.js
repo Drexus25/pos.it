@@ -71,11 +71,63 @@ function saveProfile(data) {
     saveCompanyProfile(data);
 }
 
+// Mobile off-canvas sidebar drawer for phone viewports
+function initMobileSidebar() {
+    const topbar = document.querySelector('.topbar');
+    const sidebar = document.querySelector('.sidebar');
+    if (!topbar || !sidebar || topbar.querySelector('.mobile-menu-btn')) return;
+
+    const menuBtn = document.createElement('button');
+    menuBtn.type = 'button';
+    menuBtn.className = 'mobile-menu-btn';
+    menuBtn.setAttribute('aria-label', 'Buka menu navigasi');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.innerHTML = '<i class="bi bi-list"></i>';
+    topbar.insertBefore(menuBtn, topbar.firstChild);
+
+    const backdrop = document.createElement('div');
+    backdrop.className = 'sidebar-backdrop';
+    document.body.appendChild(backdrop);
+
+    function setSidebarOpen(isOpen) {
+        sidebar.classList.toggle('open', isOpen);
+        backdrop.classList.toggle('show', isOpen);
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuBtn.innerHTML = isOpen ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';
+    }
+
+    menuBtn.addEventListener('click', () => {
+        setSidebarOpen(!sidebar.classList.contains('open'));
+    });
+
+    backdrop.addEventListener('click', () => setSidebarOpen(false));
+
+    sidebar.querySelectorAll('.nav-item').forEach(link => {
+        link.addEventListener('click', () => setSidebarOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+            setSidebarOpen(false);
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 767 && sidebar.classList.contains('open')) {
+            setSidebarOpen(false);
+        }
+    });
+}
+
 // Automatically update sidebar when DOM is loaded
 if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', updateSidebarBusiness);
-    } else {
+    const initAppShell = () => {
         updateSidebarBusiness();
+        initMobileSidebar();
+    };
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAppShell);
+    } else {
+        initAppShell();
     }
 }
