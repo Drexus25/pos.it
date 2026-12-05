@@ -92,3 +92,15 @@
     color: #a03612;
     text-decoration: underline;
 }
+
+@media (max-width: 767px) {
+    .stock-stat-cards {
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .stock-table th,
+    .stock-table td {
+        padding: 11px 12px;
+        white-space: nowrap;
+    }
+}
