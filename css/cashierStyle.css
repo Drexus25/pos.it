@@ -465,3 +465,33 @@
     margin-bottom: 8px;
     color: #d1d5db;
 }
+
+@media (max-width: 767px) {
+    .cashier-catalog-col,
+    .cashier-order-col {
+        min-width: 0;
+    }
+    .cashier-toolbar {
+        margin-bottom: 14px;
+    }
+    .cashier-search-wrap {
+        max-width: 100%;
+        margin-bottom: 12px;
+    }
+    .cashier-filter-tabs {
+        gap: 6px;
+    }
+    .cashier-filter-tab {
+        padding: 6px 12px;
+    }
+    .product-card-img-wrap {
+        height: 110px;
+    }
+    .cart-card {
+        position: static;
+        padding: 16px;
+    }
+    .cart-items-list {
+        max-height: 280px;
+    }
+}

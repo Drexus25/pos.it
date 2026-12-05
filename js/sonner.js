@@ -49,6 +49,19 @@
             box-shadow: 0 14px 28px -4px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
         }
 
+        @media (max-width: 767px) {
+            .sonner-toaster {
+                top: 12px;
+                left: 12px;
+                right: 12px;
+            }
+            .sonner-toast {
+                min-width: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+
         .sonner-toast.sonner-exiting {
             animation: sonner-exit 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }

@@ -780,6 +780,8 @@
 @media print {
     .topbar,
     .sidebar,
+    .mobile-menu-btn,
+    .sidebar-backdrop,
     .page-header,
     .success-status-card,
     .share-receipt-card,
@@ -799,5 +801,76 @@
         padding: 0 !important;
         max-width: 400px;
         margin: 0 auto;
+    }
+}
+
+@media (max-width: 767px) {
+    .payment-layout {
+        gap: 16px;
+    }
+    .payment-layout > div {
+        min-width: 0;
+    }
+    .payment-card,
+    .receipt-card,
+    .success-status-card,
+    .share-receipt-card {
+        padding: 16px;
+    }
+    .method-toggle-group,
+    .pay-method-tabs {
+        display: flex;
+        width: 100%;
+        margin-bottom: 18px;
+    }
+    .method-tab,
+    .pay-method-tab {
+        flex: 1;
+        text-align: center;
+        padding: 8px 12px;
+    }
+    .tunai-total-amount,
+    .pay-amount-huge,
+    .qris-amount-display,
+    .qris-amount-huge {
+        font-size: 1.5rem;
+    }
+    .cash-icon-pill,
+    .pay-cash-icon-badge {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+    .btn-quick-cash,
+    .quick-cash-pill {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 8px 10px;
+    }
+    .change-box {
+        padding: 14px 16px;
+    }
+    .qr-code-frame,
+    .qris-code-wrap {
+        width: 210px;
+        height: 210px;
+        max-width: 100%;
+    }
+    .btn-back-report {
+        padding: 7px 12px;
+        font-size: 0.8125rem;
+    }
+    .success-banner {
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .success-icon-circle {
+        width: 42px;
+        height: 42px;
+        font-size: 1.25rem;
+    }
+    .share-action-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
     }
 }
