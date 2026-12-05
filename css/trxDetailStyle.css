@@ -244,3 +244,37 @@
         gap: 12px;
     }
 }
+
+@media (max-width: 767px) {
+    .btn-back-report {
+        padding: 7px 12px;
+        font-size: 0.8125rem;
+    }
+    .trx-meta-card {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+    .trx-meta-row {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .trx-detail-layout {
+        gap: 16px;
+    }
+    .trx-detail-left,
+    .trx-detail-right {
+        min-width: 0;
+        gap: 16px;
+    }
+    .items-table th,
+    .items-table td {
+        padding: 10px 12px;
+        white-space: nowrap;
+    }
+    .trx-calc-row {
+        padding: 7px 14px;
+    }
+    .trx-total-row {
+        padding: 12px 14px;
+    }
+}

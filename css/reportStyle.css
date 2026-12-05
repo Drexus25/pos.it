@@ -301,3 +301,39 @@
     color: #c0421a;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 }
+
+@media (max-width: 767px) {
+    .dashboard-cols {
+        grid-template-columns: 1fr !important;
+    }
+    .report-filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    .date-filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .date-input-box {
+        width: 100%;
+        padding: 7px 10px;
+        font-size: 0.78rem;
+    }
+    .btn-export {
+        width: 100%;
+        justify-content: center;
+    }
+    .trx-table th,
+    .trx-table td {
+        padding: 10px 10px;
+        white-space: nowrap;
+    }
+    .trx-table-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 12px 0 4px;
+    }
+}
